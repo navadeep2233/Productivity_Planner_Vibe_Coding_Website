@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FocusFlow — Productivity Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✓</div><div><strong>FocusFlow</strong><span>Productivity Planner</span></div></div>
+    <nav>
+      <button class="nav active" data-view="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav" data-view="tasks">☷ <span>My Tasks</span></button>
+      <button class="nav" data-view="schedule">◷ <span>Schedule</span></button>
+      <button class="nav" data-view="analytics">▥ <span>Analytics</span></button>
+    </nav>
+    <div class="side-card"><div class="mini-icon">⚡</div><b>Stay focused</b><p>Complete your top 3 priorities before checking distractions.</p><button id="focusBtn">Start Focus</button></div>
+    <div class="profile"><div class="avatar">AN</div><div><b>Akula Navadeep</b><small>Personal workspace</small></div><span>⋮</span></div>
+  </aside>
+  <main class="main">
+    <header><div><p class="eyebrow">THURSDAY, OCTOBER 2</p><h1 id="pageTitle">Good evening, Navadeep 👋</h1><p class="sub">Plan your day. Protect your focus. Get things done.</p></div><button class="primary" id="addTop">+ Add Task</button></header>
+    <section id="dashboard" class="view active-view">
+      <div class="stats">
+        <div class="stat"><span>Tasks Today</span><b id="todayCount">0</b><small>planned for today</small></div>
+        <div class="stat"><span>Completed</span><b id="completedCount">0</b><small class="good">↑ Keep going</small></div>
+        <div class="stat"><span>Focus Score</span><b id="focusScore">0%</b><small>based on completion</small></div>
+        <div class="stat"><span>Overdue</span><b id="overdueCount">0</b><small class="warn">needs attention</small></div>
+      </div>
+      <div class="grid">
+        <section class="panel tasks-panel"><div class="panel-head"><div><h2>Today’s Tasks</h2><p>Your priorities for today</p></div><button class="ghost" data-view="tasks">View all →</button></div><div id="taskList"></div></section>
+        <section class="panel"><div class="panel-head"><div><h2>Productivity</h2><p>Weekly completion</p></div><span class="pill">This week</span></div><div class="chart" id="chart"></div><div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></section>
+      </div>
+      <section class="panel"><div class="panel-head"><div><h2>Upcoming</h2><p>Don’t miss your next deadlines</p></div></div><div class="upcoming" id="upcoming"></div></section>
+    </section>
+    <section id="tasks" class="view"><div class="page-toolbar"><div><h2>My Tasks</h2><p>Manage everything you need to get done.</p></div><button class="primary" id="addTask2">+ New Task</button></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="today">Today</button><button class="filter" data-filter="high">High Priority</button><button class="filter" data-filter="completed">Completed</button></div><div class="panel"><div id="allTasks"></div></div></section>
+    <section id="schedule" class="view"><div class="page-toolbar"><div><h2>Schedule</h2><p>See your planned work at a glance.</p></div></div><div class="panel calendar"><div class="calendar-head"><button>‹</button><h2>October 2026</h2><button>›</button></div><div class="week"><b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b></div><div class="days" id="calendar"></div></div></section>
+    <section id="analytics" class="view"><div class="page-toolbar"><div><h2>Analytics</h2><p>Understand your productivity patterns.</p></div></div><div class="stats"><div class="stat"><span>Total Tasks</span><b id="totalAnalytics">0</b></div><div class="stat"><span>Completion Rate</span><b id="rateAnalytics">0%</b></div><div class="stat"><span>High Priority Done</span><b id="highDone">0</b></div><div class="stat"><span>Categories</span><b>4</b></div></div><div class="panel insight"><div class="mini-icon">✦</div><div><h2>Your productivity insight</h2><p id="insightText">Add a few tasks to see personalized progress insights.</p></div></div></section>
+  </main>
+</div>
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h2>Add a task</h2><button id="closeModal">×</button></div><form id="taskForm"><label>Task title<input id="title" required placeholder="e.g. Complete project documentation"></label><div class="two"><label>Priority<select id="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></label><label>Category<select id="category"><option>Study</option><option>Work</option><option>Personal</option><option>Health</option></select></label></div><div class="two"><label>Due date<input id="due" type="date" required></label><label>Time<input id="time" type="time" value="18:00"></label></div><label>Description<textarea id="description" placeholder="Add a short note..."></textarea></label><button class="primary full">Create Task</button></form></div></div>
+<div class="toast" id="toast"></div><script src="app.js"></script>
+</body></html>
